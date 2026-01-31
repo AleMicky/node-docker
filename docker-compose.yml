@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  node-atenea:
+    build: .
+    container_name: projectnode
+    ports:
+      - "4001:3000"
+    command: ["node", "server.js"]
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: atenea
+      DB_PASSWORD: atenea123
+      DB_NAME: atenea_db
+
+  db:
+    image: mysql:oraclelinux9
+    container_name: mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: atenea_db
+      MYSQL_USER: atenea
+      MYSQL_PASSWORD: atenea123
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
